@@ -2,6 +2,8 @@ openapi: 3.0.0
 info:
   title: Login API
   version: 1.0.0
+servers:
+- url: https://iwa-apilogin-9f2d7b12c2c8.herokuapp.com
 paths:
   /users:
     get:
