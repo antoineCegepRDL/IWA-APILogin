@@ -1,0 +1,68 @@
+openapi: 3.0.0
+info:
+  title: Login API
+  version: 1.0.0
+paths:
+  /users:
+    get:
+      summary: Get all users
+      responses:
+        200:
+          description: Successful response
+          content:
+            application/json:
+              example:
+                - id: "1"
+                  name: "Victor"
+                - id: "2"
+                  name: "Louane"
+                - id: "3"
+                  name: "Olivier"
+                - id: "4"
+                  name: "Alexandre"
+                - id: "5"
+                  name: "Nathan"
+  /login:
+    post:
+      summary: Login (password = first 4 characters of the first name)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user, password]
+              properties:
+                user:
+                  type: string
+                  description: User name or id
+                  example: "Victor"
+                password:
+                  type: string
+                  minLength: 4
+                  maxLength: 4
+                  example: "Vict"
+      responses:
+        200:
+          description: Login successful
+          content:
+            application/json:
+              example:
+                errorMessage: ""
+                successLogin: true
+                bonneFinDeSession: true
+        400:
+          description: Missing field or password not 4 characters long
+          content:
+            application/json:
+              example:
+                errorMessage: "Le mot de passe doit contenir 4 caractères"
+                successLogin: false
+        401:
+          description: Invalid user or password
+          content:
+            application/json:
+              example:
+                errorMessage: "Utilisateur ou mot de passe invalide"
+                successLogin: false
+
